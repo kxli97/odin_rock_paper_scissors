@@ -1,4 +1,11 @@
-console.log("Hello World")
+console.log("Hello World");
+
+let humanScore = 0;
+let computerScore = 0;
+const humanScoreDisplay = document.getElementById('human-score');
+const computerScoreDisplay = document.getElementById('computer-score');
+const roundInfo = document.getElementById('round-info');
+const buttons = document.querySelectorAll("button");
 
 function getComputerChoice() {
     let randomNumber = Math.random();
@@ -14,13 +21,37 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    let humanInput = prompt("Please type your input: ");
-    return humanInput;
-}
+// function getHumanChoice() {
+//     let humanInput = prompt("Please type your input: ");
+//     return humanInput;
+// };
 
-let humanScore = 0;
-let computerScore = 0;
+
+function updateScoreDisplay() {
+    humanScoreDisplay.textContent = humanScore;
+    computerScoreDisplay.textContent = computerScore;
+};
+
+function displayRoundResult(humanChoice, computerChoice, result){
+    const resultText = document.createElement('p');
+    resultText.className = 'round-result';
+    resultText.textContent = `You chose ${humanChoice}, computer chose ${computerChoice}. ${result}`;
+    roundInfo.appendChild(resultText);
+};
+
+function displayWinner(winner) {
+    const winnerText = document.createElement('p');
+    winnerText.className = 'winner';
+    winnerText.textContent = `🎉 ${winner} wins the game! 🎉`;
+    roundInfo.appendChild(winnerText);
+
+    const resetButton = document.createElement('button');
+    resetButton.className = 'reset-button'; 
+    resetButton.textContent = 'Play Again';
+    resetButton.style.marginTop = '20px';
+    resetButton.addEventListener('click', resetGame);
+    roundInfo.appendChild(resetButton);
+};
 
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
@@ -36,15 +67,57 @@ function playRound(humanChoice, computerChoice) {
     else {
         computerScore ++;
     }
-}
+    let result = ''
 
-function playGame() {
+    if (humanScore > computerScore) {result = "You won!"};
+    if (humanScore == computerScore) {result = "It's a tie!"};
+    if (humanScore < computerScore) {result = 'Computer Won!'};
 
-    for (i = 0; i < 5; i++) {
-        let humanChoice = getHumanChoice();
-        let computerChoice = getComputerChoice();
-        playRound(humanChoice, computerChoice);
+    displayRoundResult(humanChoice, computerChoice, result);
+    updateScoreDisplay();
+
+    if (humanScore === 5) {
+        displayWinner('Human');
+    } else if (computerScore === 5) {
+        displayWinner('Computer');
     }
+};
 
-    return 'Human Score: ' + String(humanScore) + '; Computer Score: ' + String(computerScore);
-}
+
+
+buttons.forEach((button) => {
+  // and for each one we add a 'click' listener
+  button.addEventListener("click", () => {
+    // console.log(button.id);
+    playRound(button.id, getComputerChoice());
+  });
+});
+
+
+function resetGame() {
+    humanScore = 0;
+    computerScore = 0;
+    humanScoreDisplay.textContent = 0;
+    computerScoreDisplay.textContent = 0;
+    roundInfo.innerHTML = '';
+    
+    // Re-enable game buttons
+    buttons.forEach((button) => {
+        button.disabled = false;
+    });
+};
+
+
+
+
+
+// function playGame() {
+
+//     for (i = 0; i < 5; i++) {
+//         let humanChoice = getHumanChoice();
+//         let computerChoice = getComputerChoice();
+//         playRound(humanChoice, computerChoice);
+//     }
+
+//     return 'Human Score: ' + String(humanScore) + '; Computer Score: ' + String(computerScore);
+// }

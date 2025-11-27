@@ -4,9 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
-    
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+    <h1>Play Rock Paper Scissors with Computer</h1>
+
+    <ul class = "play-buttons">
+        <button id = "rock">Rock</button>
+        <button id = "paper">Paper</button>
+        <button id = "scissors">Scissors</button>
+    </ul>
+
+    <div id="results">
+        <div class="score">Human: <span id="human-score">0</span> | Computer: <span id="computer-score">0</span></div>
+        <div id="round-info"></div>
+    </div>
+
     <script src = 'rock_paper_scissors.js'></script>
 </body>
 </html>

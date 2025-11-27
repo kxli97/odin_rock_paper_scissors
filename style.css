@@ -1,0 +1,42 @@
+body {
+    font-family: "Roboto", sans-serif;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 50px;
+}
+
+button {
+    display: flex;
+    max-width: 108px;
+    justify-content: center;
+}
+
+.reset-button {
+    margin: 20px auto;  /* auto centers it horizontally */
+    padding: 10px 100px;  /* Make it bigger */
+    font-size: 12px;  /* Larger text */
+    background-color: #5fc5d3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background-color: #45a049;
+}
+
+.winner {
+    color: red;
+}
